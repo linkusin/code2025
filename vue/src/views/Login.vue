@@ -54,7 +54,14 @@ const login = () => {
           // 存储用户信息
           localStorage.setItem("code_user", JSON.stringify(res.data || {}))
           ElMessage.success('登录成功')
-          router.push('/')
+          //用户切换开始
+          // router.push('/')
+          if("USER" === res.data.role){
+            location.href = '/front/home'
+          }else {
+                 router.push('/')
+          }
+          //用户切换结束
         } else {
           ElMessage.error(res.msg)
         }

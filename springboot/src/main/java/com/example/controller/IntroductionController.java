@@ -55,4 +55,10 @@ public class IntroductionController {
         return Result.success(pageInfo);
     }
 
+    //根据id查询
+    @GetMapping("/selectById/{id}")
+    public Result selectById(@PathVariable Integer id){
+        Introduction introduction = introductionService.selectById(id);
+        return Result.success(introduction);
+    }
 }
